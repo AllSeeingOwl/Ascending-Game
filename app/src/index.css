@@ -201,6 +201,47 @@ button:focus-visible {
   letter-spacing: 0.1em;
 }
 
+.board {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.board:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.board:focus-visible {
+  outline: 3px solid #2b7bff;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.board:active {
+  cursor: grabbing;
+}
+
+.board--moving .token {
+  transition: none;
+}
+
+.board-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.btn--icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
 .token {
   transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.6, 1);
 }
