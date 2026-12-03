@@ -10,7 +10,9 @@ interface Props {
 export function Timer({ seconds, onExpire, label }: Props) {
   const [left, setLeft] = useState(seconds)
   const expire = useRef(onExpire)
-  expire.current = onExpire
+  useEffect(() => {
+    expire.current = onExpire
+  })
 
   useEffect(() => {
     const end = Date.now() + seconds * 1000
